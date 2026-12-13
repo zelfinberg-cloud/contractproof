@@ -1,0 +1,16 @@
+{
+  "schema_id": "cap.keys.v1",
+  "org_id": "7d0c5e9a-1f3b-4c2a-9e51-0a6b2c4d8e10",
+  "display_name": "Ledgerly Inc.",
+  "identity_uri": "https://ledgerly.example",
+  "keys": [
+    {
+      "key_id": "ledgerly-cap-2026-001",
+      "algorithm": "Ed25519",
+      "public_key": "II32TYykv1shvin6yVDorQpuyGWXkMrvEZgEAlf0h3k",
+      "status": "active",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "valid_until": null
+    }
+  ]
+}

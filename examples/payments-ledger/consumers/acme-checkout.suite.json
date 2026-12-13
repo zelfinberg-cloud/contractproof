@@ -1,0 +1,71 @@
+{
+  "schema_id": "cap.consumer-suite.v1",
+  "name": "Acme Checkout · balance display",
+  "cases": [
+    {
+      "id": "list-accounts",
+      "operation": "GET /accounts",
+      "request": {
+        "auth": [
+          "apiKeyAuth"
+        ],
+        "query": [
+          "limit"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "data[].id",
+          "data[].name",
+          "data[].balance.amount"
+        ]
+      }
+    },
+    {
+      "id": "get-account",
+      "operation": "GET /accounts/{accountId}",
+      "request": {
+        "auth": [
+          "apiKeyAuth"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "id",
+          "name",
+          "balance.amount",
+          "balance.currency"
+        ]
+      }
+    },
+    {
+      "id": "refund-payment",
+      "operation": "POST /payments/{paymentId}/refunds",
+      "request": {
+        "auth": [
+          "apiKeyAuth"
+        ],
+        "body": [
+          "amount",
+          "reason"
+        ]
+      },
+      "response": {
+        "status": "201",
+        "reads": [
+          "id",
+          "status"
+        ],
+        "enums": {
+          "status": [
+            "pending",
+            "succeeded",
+            "failed"
+          ]
+        }
+      }
+    }
+  ]
+}

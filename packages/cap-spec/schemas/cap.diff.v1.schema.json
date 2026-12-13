@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contractproof.dev/schemas/cap.diff.v1.json",
+  "title": "CAP-1 CompatibilityDiffReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "protocol_version",
+    "diff_id",
+    "provider_manifest_sha256",
+    "previous_manifest_sha256",
+    "old_spec_sha256",
+    "new_spec_sha256",
+    "classification",
+    "summary",
+    "changes",
+    "engine",
+    "created_at",
+    "signer_key_id",
+    "signature"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cap.diff.v1"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "diff_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "provider_manifest_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "previous_manifest_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "old_spec_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "new_spec_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "classification": {
+      "enum": [
+        "no_change",
+        "non_breaking",
+        "breaking",
+        "indeterminate"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_changes",
+        "breaking_changes",
+        "non_breaking_changes",
+        "indeterminate_changes"
+      ],
+      "properties": {
+        "total_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "breaking_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "non_breaking_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "indeterminate_changes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "change_id",
+          "category",
+          "severity",
+          "path",
+          "description",
+          "rule_id"
+        ],
+        "properties": {
+          "change_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "enum": [
+              "endpoint",
+              "method",
+              "parameter",
+              "request_body",
+              "response",
+              "schema",
+              "security",
+              "server",
+              "operation"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "breaking",
+              "non_breaking",
+              "indeterminate"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "rule_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "old_value_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "new_value_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "ruleset_version"
+      ],
+      "properties": {
+        "name": {
+          "const": "contractproof-diff"
+        },
+        "version": {
+          "type": "string"
+        },
+        "ruleset_version": {
+          "type": "string"
+        }
+      }
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "signer_key_id": {
+      "type": "string"
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "encoding",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "encoding": {
+          "const": "base64url"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "minLength": 86,
+          "maxLength": 86
+        }
+      }
+    }
+  }
+}

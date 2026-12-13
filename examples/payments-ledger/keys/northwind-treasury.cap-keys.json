@@ -1,0 +1,16 @@
+{
+  "schema_id": "cap.keys.v1",
+  "org_id": "2b8e4f61-7a3c-4d5e-8f90-1a2b3c4d5e61",
+  "display_name": "Northwind Treasury",
+  "identity_uri": "https://northwind-treasury.example",
+  "keys": [
+    {
+      "key_id": "northwind-cap-2026-001",
+      "algorithm": "Ed25519",
+      "public_key": "S8NtG790f9gCg1VuoQdx4EpN8xTjx3oBKJY5CusGIEM",
+      "status": "active",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "valid_until": null
+    }
+  ]
+}

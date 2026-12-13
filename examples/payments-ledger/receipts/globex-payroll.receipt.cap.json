@@ -1,0 +1,36 @@
+{
+  "schema_id": "cap.receipt.v1",
+  "protocol_version": "1.0.0",
+  "receipt_id": "a7c0e3f6-8b1d-4e4a-9c7f-9d2b5e8a1c46",
+  "provider_manifest_sha256": "1c90e75439d37182225480e3b7a26196e34b250d184c79b527939360f23b5b59",
+  "diff_sha256": "432db495a3a7879deffd1a83bd9552fdf99eab4c98fa7e0b4664bccfc1b6c828",
+  "consumer_org_identity": {
+    "org_id": "8e2f3a4b-5c6d-4e7f-a081-92a3b4c5d6e3",
+    "display_name": "Globex Payroll",
+    "identity_uri": "https://globex-payroll.example"
+  },
+  "attestation_mode": "self_reported",
+  "consumer_test_summary": {
+    "result": "accepted",
+    "total_tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "test_bundle_sha256": "4a7d2fce072165ff44c84a9d5be5629ba4e489ed73479fca2ac3c785a6829541",
+    "runner": {
+      "name": "contractproof-cap",
+      "version": "1.0.0",
+      "runtime_digest": "5d50e3262c0dfd7b7a5d9668c143181e12d2d5e1c7321e5f3d0df53557cdea9d"
+    },
+    "execution_started_at": null,
+    "execution_finished_at": null
+  },
+  "signer_key_id": "globex-cap-2026-001",
+  "issued_at": "2026-12-10T16:05:00.000Z",
+  "expires_at": "2027-12-10T16:05:00.000Z",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "VTfgEi_qT-mu_Dme9WGObbCdOufPn3ta8JdKhAeZjMrYcJtuqsW7Jwp8Tk9TsP7HOJEVbrcymXZjWaCJyMVzCw"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_id": "cap.receipt.v1",
+  "protocol_version": "1.0.0",
+  "receipt_id": "e5a8c1d4-6f9b-4c2e-9a5d-7b0f3c6e9a24",
+  "provider_manifest_sha256": "1c90e75439d37182225480e3b7a26196e34b250d184c79b527939360f23b5b59",
+  "diff_sha256": "432db495a3a7879deffd1a83bd9552fdf99eab4c98fa7e0b4664bccfc1b6c828",
+  "consumer_org_identity": {
+    "org_id": "2b8e4f61-7a3c-4d5e-8f90-1a2b3c4d5e61",
+    "display_name": "Northwind Treasury",
+    "identity_uri": "https://northwind-treasury.example"
+  },
+  "attestation_mode": "verified_replay",
+  "consumer_test_summary": {
+    "result": "accepted",
+    "total_tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "test_bundle_sha256": "832e25f4cfd027373b4bd20bfc3189be284a66efd8979ada806ca2ec6ea3521a",
+    "runner": {
+      "name": "contractproof-cap",
+      "version": "1.0.0",
+      "runtime_digest": "5d50e3262c0dfd7b7a5d9668c143181e12d2d5e1c7321e5f3d0df53557cdea9d"
+    },
+    "execution_started_at": "2026-12-09T14:12:00.000Z",
+    "execution_finished_at": "2026-12-09T14:12:00.000Z"
+  },
+  "signer_key_id": "northwind-cap-2026-001",
+  "issued_at": "2026-12-09T14:12:00.000Z",
+  "expires_at": "2027-12-09T14:12:00.000Z",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "yePfXUo62Oni1MAMsULTbT28bm_IuEZJllKJ06jSveTrEx9JnMtlcuQ_fFjmZPf_0fnXWIu6OGsY82eK3sjLCw"
+  }
+}

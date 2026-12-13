@@ -1,0 +1,141 @@
+{
+  "schema_id": "cap.consumer-suite.v1",
+  "name": "Northwind Treasury · treasury sweeps integration",
+  "cases": [
+    {
+      "id": "list-accounts",
+      "operation": "GET /accounts",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ],
+        "query": [
+          "limit",
+          "cursor"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "data[].id",
+          "data[].balance.amount",
+          "data[].balance.currency",
+          "data[].status",
+          "next_cursor"
+        ],
+        "enums": {
+          "data[].status": [
+            "active",
+            "frozen",
+            "closed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "get-account",
+      "operation": "GET /accounts/{accountId}",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "id",
+          "balance.amount",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "create-payment",
+      "operation": "POST /payments",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ],
+        "body": [
+          "amount",
+          "currency",
+          "source_account_id",
+          "destination_account_id",
+          "idempotency_key",
+          "reference"
+        ]
+      },
+      "response": {
+        "status": "201",
+        "reads": [
+          "id",
+          "status",
+          "amount",
+          "currency",
+          "created_at"
+        ],
+        "enums": {
+          "status": [
+            "pending",
+            "settled",
+            "failed",
+            "reversed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "get-payment",
+      "operation": "GET /payments/{paymentId}",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "id",
+          "status",
+          "settled_at"
+        ],
+        "enums": {
+          "status": [
+            "pending",
+            "settled",
+            "failed",
+            "reversed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ledger-entries",
+      "operation": "GET /ledger/entries",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ],
+        "query": [
+          "account_id",
+          "limit"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "data[].id",
+          "data[].direction",
+          "data[].amount",
+          "data[].posted_at"
+        ],
+        "enums": {
+          "data[].direction": [
+            "debit",
+            "credit"
+          ]
+        }
+      }
+    }
+  ]
+}

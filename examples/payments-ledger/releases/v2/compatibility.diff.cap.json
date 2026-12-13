@@ -1,0 +1,140 @@
+{
+  "schema_id": "cap.diff.v1",
+  "protocol_version": "1.0.0",
+  "diff_id": "d4f7b0c3-5e8a-4b1d-8f4c-6a9e2b5d8f13",
+  "provider_manifest_sha256": "1c90e75439d37182225480e3b7a26196e34b250d184c79b527939360f23b5b59",
+  "previous_manifest_sha256": "6cad3c47cf5b4de2d90cefe22104cf11149a9809a5567e0f7ee2c76ad41db3a1",
+  "old_spec_sha256": "0aa1072d697e6debbf1af476a7520854989f7c34ed87cccb0b5c1f6d7a6fb589",
+  "new_spec_sha256": "eccb2e5cfa1f4680e30f52b9e0d86aa062974d5d6e501715f33882d8a745b8c7",
+  "classification": "breaking",
+  "summary": {
+    "total_changes": 13,
+    "breaking_changes": 7,
+    "non_breaking_changes": 6,
+    "indeterminate_changes": 0
+  },
+  "changes": [
+    {
+      "change_id": "cfa2ece0-f412-8946-a0b6-158a1beadd7b",
+      "category": "parameter",
+      "severity": "non_breaking",
+      "path": "#/paths/~1accounts/get/parameters/query/status",
+      "description": "New optional query parameter \"status\".",
+      "rule_id": "OPTIONAL_PARAMETER_ADDED"
+    },
+    {
+      "change_id": "4be10d10-daee-8681-a1e5-b99572cc51d7",
+      "category": "parameter",
+      "severity": "breaking",
+      "path": "#/paths/~1ledger~1entries/get/parameters/query/limit/schema",
+      "description": "\"maximum\" tightened from 500 to 100.",
+      "rule_id": "REQUEST_CONSTRAINT_TIGHTENED",
+      "old_value_sha256": "0604cd3138feed202ef293e062da2f4720f77a05d25ee036a7a01c9cfcdd1f0a",
+      "new_value_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306"
+    },
+    {
+      "change_id": "79279229-0b5c-8f75-a8ce-14d20d346f05",
+      "category": "request_body",
+      "severity": "non_breaking",
+      "path": "#/paths/~1payments/post/requestBody/content/application~1json/schema/properties/description",
+      "description": "New optional request property \"description\".",
+      "rule_id": "REQUEST_OPTIONAL_PROPERTY_ADDED"
+    },
+    {
+      "change_id": "6084909a-6ebd-8877-a82c-53439653e196",
+      "category": "request_body",
+      "severity": "breaking",
+      "path": "#/paths/~1payments/post/requestBody/content/application~1json/schema/properties/idempotency_key",
+      "description": "New required request property \"idempotency_key\".",
+      "rule_id": "REQUEST_REQUIRED_PROPERTY_ADDED"
+    },
+    {
+      "change_id": "d47ae93c-f51c-82a4-bf28-7688818fd9f6",
+      "category": "response",
+      "severity": "breaking",
+      "path": "#/paths/~1payments/post/responses/201/content/application~1json/schema/properties/fee_amount",
+      "description": "Response property \"fee_amount\" removed; clients reading it will break.",
+      "rule_id": "RESPONSE_PROPERTY_REMOVED"
+    },
+    {
+      "change_id": "ad283617-aab8-8353-b048-4793bbd29346",
+      "category": "response",
+      "severity": "non_breaking",
+      "path": "#/paths/~1payments/post/responses/201/content/application~1json/schema/properties/settled_at",
+      "description": "Response property \"settled_at\" added (tolerant-reader policy).",
+      "rule_id": "RESPONSE_PROPERTY_ADDED"
+    },
+    {
+      "change_id": "5de3fdb7-79ae-88c3-8c9d-f56468106496",
+      "category": "response",
+      "severity": "breaking",
+      "path": "#/paths/~1payments/post/responses/201/content/application~1json/schema/properties/status",
+      "description": "New response value(s) \"reversed\" may be returned to clients that do not handle them.",
+      "rule_id": "RESPONSE_ENUM_VALUE_ADDED",
+      "old_value_sha256": "1ac02a3c9bad62a69f9909918acdc47d02c9ee0d94c599db81f6f42101bc4e0b",
+      "new_value_sha256": "94298e99154c6a80ddd94186025e9eb1c22a3faf51f9be61d28ca4c1c27a01c1"
+    },
+    {
+      "change_id": "2c72c2d8-2dff-8d5c-a6bf-c1a2c97d3da3",
+      "category": "response",
+      "severity": "non_breaking",
+      "path": "#/paths/~1payments/post/responses/429",
+      "description": "Response status 429 is now documented for POST /payments.",
+      "rule_id": "RESPONSE_STATUS_ADDED"
+    },
+    {
+      "change_id": "8f639b57-2be0-8f73-94c9-2ab1e4d84773",
+      "category": "response",
+      "severity": "breaking",
+      "path": "#/paths/~1payments~1{paymentId}/get/responses/200/content/application~1json/schema/properties/fee_amount",
+      "description": "Response property \"fee_amount\" removed; clients reading it will break.",
+      "rule_id": "RESPONSE_PROPERTY_REMOVED"
+    },
+    {
+      "change_id": "3e26b117-d6e0-85a3-93a7-7ddef506e895",
+      "category": "response",
+      "severity": "non_breaking",
+      "path": "#/paths/~1payments~1{paymentId}/get/responses/200/content/application~1json/schema/properties/settled_at",
+      "description": "Response property \"settled_at\" added (tolerant-reader policy).",
+      "rule_id": "RESPONSE_PROPERTY_ADDED"
+    },
+    {
+      "change_id": "96f02151-5a71-8538-b59c-368ace90fde6",
+      "category": "response",
+      "severity": "breaking",
+      "path": "#/paths/~1payments~1{paymentId}/get/responses/200/content/application~1json/schema/properties/status",
+      "description": "New response value(s) \"reversed\" may be returned to clients that do not handle them.",
+      "rule_id": "RESPONSE_ENUM_VALUE_ADDED",
+      "old_value_sha256": "1ac02a3c9bad62a69f9909918acdc47d02c9ee0d94c599db81f6f42101bc4e0b",
+      "new_value_sha256": "94298e99154c6a80ddd94186025e9eb1c22a3faf51f9be61d28ca4c1c27a01c1"
+    },
+    {
+      "change_id": "8aec6b84-a170-832e-9248-29b727343358",
+      "category": "endpoint",
+      "severity": "non_breaking",
+      "path": "#/paths/~1payments~1{paymentId}~1events/get",
+      "description": "Endpoint GET /payments/{paymentId}/events was added.",
+      "rule_id": "ENDPOINT_ADDED"
+    },
+    {
+      "change_id": "e6012428-6e03-87a8-ba1a-1436b83a3ae9",
+      "category": "endpoint",
+      "severity": "breaking",
+      "path": "#/paths/~1payments~1{paymentId}~1hold/delete",
+      "description": "Endpoint DELETE /payments/{paymentId}/hold was removed.",
+      "rule_id": "ENDPOINT_REMOVED"
+    }
+  ],
+  "engine": {
+    "name": "contractproof-diff",
+    "version": "1.0.0",
+    "ruleset_version": "cap-rules-2026.12.1"
+  },
+  "created_at": "2026-12-08T09:00:00.000Z",
+  "signer_key_id": "ledgerly-cap-2026-001",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "tNYt-TiR7OLdjGXqpVRD3D3p5Mh0bZ-geMnYY9LATLH113XvJZArdDpy13ItNTC2yMyvjMhgMTri51VesdWfBw"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_id": "cap.release.v1",
+  "protocol_version": "1.0.0",
+  "release_id": "c3e6a9b2-4d7f-4a0c-9e3b-5f8d1a4c7e02",
+  "provider_org_identity": {
+    "org_id": "7d0c5e9a-1f3b-4c2a-9e51-0a6b2c4d8e10",
+    "display_name": "Ledgerly Inc.",
+    "identity_uri": "https://ledgerly.example"
+  },
+  "api_identity": {
+    "api_id": "3f9a2b71-8c4d-4e5f-a6b7-c8d9e0f1a2b3",
+    "name": "Payments Ledger API",
+    "base_url": "https://api.payments-ledger.example/v1",
+    "description": "Move money between ledger accounts and read immutable ledger entries."
+  },
+  "release": {
+    "version": "2.0.0",
+    "environment": "production",
+    "previous_release_id": "a1c4e7f0-2b5d-4e8a-9c1f-3d6b9e2a5c80",
+    "source_commit": "4e8d7c1"
+  },
+  "openapi": {
+    "spec_version": "3.1.0",
+    "document_sha256": "eccb2e5cfa1f4680e30f52b9e0d86aa062974d5d6e501715f33882d8a745b8c7",
+    "canonicalization": "RFC8785",
+    "format": "yaml"
+  },
+  "artifacts": [
+    {
+      "name": "openapi.canonical.json",
+      "media_type": "application/json",
+      "sha256": "eccb2e5cfa1f4680e30f52b9e0d86aa062974d5d6e501715f33882d8a745b8c7"
+    },
+    {
+      "name": "openapi.source.yaml",
+      "media_type": "application/yaml",
+      "sha256": "f245af2f284018fc8e85430838ff46a2a5d5682bf086a5f8811f62b01c31c86a"
+    }
+  ],
+  "created_at": "2026-12-08T09:00:00.000Z",
+  "signer_key_id": "ledgerly-cap-2026-001",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "uJtn9W4eeykyr16qhE7Eb3lQugRgCIsJExkeAONqMc2likqhLUIk9IUT1omMWoRIQbnUEzx40yBEA254zHfFAg"
+  }
+}

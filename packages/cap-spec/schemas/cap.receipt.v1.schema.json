@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contractproof.dev/schemas/cap.receipt.v1.json",
+  "title": "CAP-1 ConsumerAcceptanceReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "protocol_version",
+    "receipt_id",
+    "provider_manifest_sha256",
+    "diff_sha256",
+    "consumer_org_identity",
+    "attestation_mode",
+    "consumer_test_summary",
+    "signer_key_id",
+    "issued_at",
+    "expires_at",
+    "signature"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cap.receipt.v1"
+    },
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "receipt_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "provider_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "diff_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "consumer_org_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "org_id",
+        "display_name",
+        "identity_uri"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "identity_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "attestation_mode": {
+      "enum": [
+        "self_reported",
+        "verified_replay"
+      ]
+    },
+    "consumer_test_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "total_tests",
+        "passed",
+        "failed",
+        "skipped",
+        "test_bundle_sha256",
+        "runner"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "inconclusive"
+          ]
+        },
+        "total_tests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "test_bundle_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "runtime_digest"
+          ],
+          "properties": {
+            "name": {
+              "const": "contractproof-cap"
+            },
+            "version": {
+              "type": "string"
+            },
+            "runtime_digest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "execution_started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "execution_finished_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "signer_key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "encoding",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "encoding": {
+          "const": "base64url"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "minLength": 86,
+          "maxLength": 86
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_id": "cap.consumer-suite.v1",
+  "name": "Umbrella Marketplace · seller payouts (not yet migrated to v2)",
+  "cases": [
+    {
+      "id": "create-payment",
+      "operation": "POST /payments",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ],
+        "body": [
+          "amount",
+          "currency",
+          "source_account_id",
+          "destination_account_id"
+        ]
+      },
+      "response": {
+        "status": "201",
+        "reads": [
+          "id",
+          "status",
+          "fee_amount"
+        ],
+        "enums": {
+          "status": [
+            "pending",
+            "settled",
+            "failed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "release-hold",
+      "operation": "DELETE /payments/{paymentId}/hold",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ]
+      }
+    },
+    {
+      "id": "ledger-entries",
+      "operation": "GET /ledger/entries",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ],
+        "query": [
+          "account_id",
+          "limit"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "data[].amount"
+        ]
+      }
+    }
+  ]
+}

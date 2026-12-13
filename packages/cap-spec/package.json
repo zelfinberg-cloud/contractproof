@@ -1,0 +1,60 @@
+{
+  "name": "@contractproof/cap-spec",
+  "version": "0.1.0",
+  "description": "CAP-1 protocol core: JSON Schemas, RFC 8785 canonicalization, SHA-256 content addressing, Ed25519 signatures, offline verification and a deterministic OpenAPI 3.0/3.1 compatibility engine.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/contractproof.git",
+    "directory": "packages/cap-spec"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/contractproof/tree/main/packages/cap-spec#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/contractproof/issues"
+  },
+  "keywords": [
+    "openapi",
+    "api",
+    "contract-testing",
+    "ed25519",
+    "signature",
+    "breaking-changes",
+    "compatibility",
+    "cap-1",
+    "receipts",
+    "rfc8785"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "generate:validators": "node scripts/build-validators.mjs",
+    "build": "node scripts/build-validators.mjs && tsc -p tsconfig.build.json && node scripts/copy-generated.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.3.0",
+    "@noble/hashes": "2.5.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "canonicalize": "5.1.0",
+    "yaml": "2.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

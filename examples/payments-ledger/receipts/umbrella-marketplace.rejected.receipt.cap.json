@@ -1,0 +1,36 @@
+{
+  "schema_id": "cap.receipt.v1",
+  "protocol_version": "1.0.0",
+  "receipt_id": "c9e2a5b8-0d3f-4a6c-9e1b-1f4d7a0c3e68",
+  "provider_manifest_sha256": "1c90e75439d37182225480e3b7a26196e34b250d184c79b527939360f23b5b59",
+  "diff_sha256": "432db495a3a7879deffd1a83bd9552fdf99eab4c98fa7e0b4664bccfc1b6c828",
+  "consumer_org_identity": {
+    "org_id": "4a5b6c7d-8e9f-4a01-b2c3-d4e5f6a7b8c5",
+    "display_name": "Umbrella Marketplace",
+    "identity_uri": "https://umbrella-marketplace.example"
+  },
+  "attestation_mode": "verified_replay",
+  "consumer_test_summary": {
+    "result": "rejected",
+    "total_tests": 3,
+    "passed": 1,
+    "failed": 2,
+    "skipped": 0,
+    "test_bundle_sha256": "d7f461d9e000d24b7d70585fc9c5c32efae8207e6ce9644d7634e20084c26f22",
+    "runner": {
+      "name": "contractproof-cap",
+      "version": "1.0.0",
+      "runtime_digest": "5d50e3262c0dfd7b7a5d9668c143181e12d2d5e1c7321e5f3d0df53557cdea9d"
+    },
+    "execution_started_at": "2026-12-11T13:00:00.000Z",
+    "execution_finished_at": "2026-12-11T13:00:00.000Z"
+  },
+  "signer_key_id": "umbrella-cap-2026-001",
+  "issued_at": "2026-12-11T13:00:00.000Z",
+  "expires_at": "2027-12-11T13:00:00.000Z",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "u3h5DK0qZfsUuRxE7bIYHyod79bepLKeo-_ODTAElj64GOTKxcl-R3DrlShhfi_qdMdANJx7AHGefmXS2T2CCA"
+  }
+}

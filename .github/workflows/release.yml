@@ -1,0 +1,37 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - name: Publish @contractproof/cap-spec and @contractproof/cap
+        if: env.NPM_TOKEN != ''
+        run: |
+          pnpm --filter @contractproof/cap-spec publish --access public --no-git-checks --provenance
+          pnpm --filter @contractproof/cap publish --access public --no-git-checks --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Attach GitHub Action bundle to release
+        run: |
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --generate-notes
+          cp packages/cap-action/dist/index.js cap-action-index.js
+          gh release upload "${GITHUB_REF_NAME}" cap-action-index.js --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

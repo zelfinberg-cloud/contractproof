@@ -1,0 +1,16 @@
+{
+  "schema_id": "cap.keys.v1",
+  "org_id": "5c1d2e3f-4a5b-4c6d-9e7f-8a9b0c1d2e32",
+  "display_name": "Acme Checkout",
+  "identity_uri": "https://acme-checkout.example",
+  "keys": [
+    {
+      "key_id": "acme-cap-2026-001",
+      "algorithm": "Ed25519",
+      "public_key": "4PuKMpo9jl2ZiUHaMf8tpgpMI0FKmy4UJ1OdgxLMkEg",
+      "status": "active",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "valid_until": null
+    }
+  ]
+}

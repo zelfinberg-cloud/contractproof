@@ -1,0 +1,57 @@
+name: "ContractProof CAP-1"
+description: "Deterministic OpenAPI compatibility gate with cryptographically verified consumer acceptance receipts (CAP-1)."
+author: "ContractProof"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  old-spec:
+    description: "Path to the previous OpenAPI document (JSON or YAML)."
+    required: true
+  new-spec:
+    description: "Path to the candidate OpenAPI document (JSON or YAML)."
+    required: true
+  fail-on:
+    description: "Comma-separated classifications that fail the gate (breaking, indeterminate, non_breaking)."
+    required: false
+    default: "breaking,indeterminate"
+  bundle:
+    description: "Path to the signed release.bundle.cap.json the receipts refer to."
+    required: false
+  provider-keys:
+    description: "Trusted provider cap-keys.json (defaults to the keys inside the bundle)."
+    required: false
+  receipts:
+    description: "Directory containing consumer *.cap.json acceptance receipts."
+    required: false
+  consumer-keys:
+    description: "Directory containing trusted consumer cap-keys.json documents."
+    required: false
+  breaking-requires-acceptance:
+    description: "When true, a breaking change passes only if every supplied receipt is cryptographically VALID and ACCEPTED."
+    required: false
+    default: "false"
+  min-acceptances:
+    description: "Minimum number of VALID + ACCEPTED receipts required to accept a breaking change."
+    required: false
+    default: "1"
+  comment:
+    description: "Post or update a pull request comment with the CAP-1 report."
+    required: false
+    default: "true"
+  github-token:
+    description: "Token used to post the pull request comment (needs pull-requests: write)."
+    required: false
+    default: ${{ github.token }}
+outputs:
+  classification:
+    description: "no_change | non_breaking | breaking | indeterminate"
+  breaking-changes:
+    description: "Number of breaking changes."
+  verified-receipts:
+    description: "Number of VALID receipts."
+  gate:
+    description: "pass | fail"
+runs:
+  using: "node24"
+  main: "dist/index.js"

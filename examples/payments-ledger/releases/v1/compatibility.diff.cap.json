@@ -1,0 +1,38 @@
+{
+  "schema_id": "cap.diff.v1",
+  "protocol_version": "1.0.0",
+  "diff_id": "b2d5f8a1-3c6e-4f9b-8d2a-4e7c0f3b6d91",
+  "provider_manifest_sha256": "6cad3c47cf5b4de2d90cefe22104cf11149a9809a5567e0f7ee2c76ad41db3a1",
+  "previous_manifest_sha256": null,
+  "old_spec_sha256": null,
+  "new_spec_sha256": "0aa1072d697e6debbf1af476a7520854989f7c34ed87cccb0b5c1f6d7a6fb589",
+  "classification": "indeterminate",
+  "summary": {
+    "total_changes": 1,
+    "breaking_changes": 0,
+    "non_breaking_changes": 0,
+    "indeterminate_changes": 1
+  },
+  "changes": [
+    {
+      "change_id": "610619f3-a07b-84a1-8522-c71f14479265",
+      "category": "operation",
+      "severity": "indeterminate",
+      "path": "#",
+      "description": "First release without a baseline: compatibility cannot be established.",
+      "rule_id": "BASELINE_MISSING"
+    }
+  ],
+  "engine": {
+    "name": "contractproof-diff",
+    "version": "1.0.0",
+    "ruleset_version": "cap-rules-2026.12.1"
+  },
+  "created_at": "2026-11-02T09:00:00.000Z",
+  "signer_key_id": "ledgerly-cap-2026-001",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "9SdrIymJoOt-a1S8okIGsuYV7kqu7QwlFcCFBGcJSDVXt9qTvD_ooQaSUgTxjCgxR5lyp_JvzdXwby2mX7nSBw"
+  }
+}

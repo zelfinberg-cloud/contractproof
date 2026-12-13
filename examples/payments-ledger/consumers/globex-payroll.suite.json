@@ -1,0 +1,57 @@
+{
+  "schema_id": "cap.consumer-suite.v1",
+  "name": "Globex Payroll · payroll disbursement (internal harness, self-reported)",
+  "cases": [
+    {
+      "id": "create-payment",
+      "operation": "POST /payments",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ],
+        "body": [
+          "amount",
+          "currency",
+          "source_account_id",
+          "destination_account_id",
+          "idempotency_key",
+          "reference"
+        ]
+      },
+      "response": {
+        "status": "201",
+        "reads": [
+          "id",
+          "status",
+          "amount",
+          "currency",
+          "created_at"
+        ],
+        "enums": {
+          "status": [
+            "pending",
+            "settled",
+            "failed",
+            "reversed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "payment-events",
+      "operation": "GET /payments/{paymentId}/events",
+      "request": {
+        "auth": [
+          "bearerAuth"
+        ]
+      },
+      "response": {
+        "status": "200",
+        "reads": [
+          "data[].type",
+          "data[].occurred_at"
+        ]
+      }
+    }
+  ]
+}

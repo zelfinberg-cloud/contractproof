@@ -1,0 +1,42 @@
+{
+  "name": "@contractproof/cap-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: CAP-1 OpenAPI compatibility gate with consumer acceptance receipt verification.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/contractproof.git",
+    "directory": "packages/cap-action"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/contractproof/tree/main/packages/cap-action#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/contractproof/issues"
+  },
+  "keywords": [
+    "openapi",
+    "api",
+    "contract-testing",
+    "ed25519",
+    "signature",
+    "breaking-changes",
+    "compatibility",
+    "cap-1",
+    "receipts",
+    "rfc8785"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && node scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@contractproof/cap-spec": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

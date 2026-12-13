@@ -1,0 +1,227 @@
+openapi: 3.1.0
+info:
+  title: Payments Ledger API
+  version: 2.0.0
+  description: Move money between ledger accounts and read immutable ledger entries.
+servers:
+  - url: https://api.payments-ledger.example/v1
+security:
+  - bearerAuth: []
+  - apiKeyAuth: []
+paths:
+  /accounts:
+    get:
+      operationId: listAccounts
+      summary: List ledger accounts
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 500 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, frozen, closed] }
+      responses:
+        "200":
+          description: A page of accounts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Account" }
+                  next_cursor: { type: [string, "null"] }
+  /accounts/{accountId}:
+    get:
+      operationId: getAccount
+      summary: Retrieve an account
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      responses:
+        "200":
+          description: The account
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Account" }
+        "404":
+          description: Not found
+  /payments:
+    post:
+      operationId: createPayment
+      summary: Create a payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PaymentCreate" }
+      responses:
+        "201":
+          description: Payment created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "422":
+          description: Validation error
+        "429":
+          description: Rate limited
+  /payments/{paymentId}:
+    get:
+      operationId: getPayment
+      summary: Retrieve a payment
+      parameters:
+        - $ref: "#/components/parameters/PaymentId"
+      responses:
+        "200":
+          description: The payment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+  /payments/{paymentId}/refunds:
+    post:
+      operationId: refundPayment
+      summary: Refund a settled payment
+      parameters:
+        - $ref: "#/components/parameters/PaymentId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: integer, minimum: 1 }
+                reason: { type: string, maxLength: 280 }
+      responses:
+        "201":
+          description: Refund created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, payment_id, amount, status]
+                properties:
+                  id: { type: string }
+                  payment_id: { type: string }
+                  amount: { type: integer }
+                  status: { type: string, enum: [pending, succeeded, failed] }
+  /payments/{paymentId}/events:
+    get:
+      operationId: listPaymentEvents
+      summary: List lifecycle events for a payment
+      parameters:
+        - $ref: "#/components/parameters/PaymentId"
+      responses:
+        "200":
+          description: Payment events
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [type, occurred_at]
+                      properties:
+                        type: { type: string }
+                        occurred_at: { type: string, format: date-time }
+  /ledger/entries:
+    get:
+      operationId: listLedgerEntries
+      summary: List immutable ledger entries
+      parameters:
+        - name: account_id
+          in: query
+          required: true
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100 }
+      responses:
+        "200":
+          description: Ledger entries
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/LedgerEntry" }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+    apiKeyAuth: { type: apiKey, in: header, name: X-API-Key }
+  parameters:
+    AccountId:
+      name: accountId
+      in: path
+      required: true
+      schema: { type: string }
+    PaymentId:
+      name: paymentId
+      in: path
+      required: true
+      schema: { type: string }
+  schemas:
+    Money:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: { type: integer, description: Minor units }
+        currency: { $ref: "#/components/schemas/Currency" }
+    Currency:
+      type: string
+      enum: [USD, EUR, GBP, AUD]
+    Account:
+      type: object
+      required: [id, name, balance, status, created_at]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        balance: { $ref: "#/components/schemas/Money" }
+        status: { type: string, enum: [active, frozen, closed] }
+        created_at: { type: string, format: date-time }
+    PaymentCreate:
+      type: object
+      required: [amount, currency, source_account_id, destination_account_id, idempotency_key]
+      properties:
+        amount: { type: integer, minimum: 1 }
+        currency: { $ref: "#/components/schemas/Currency" }
+        source_account_id: { type: string }
+        destination_account_id: { type: string }
+        reference: { type: string, maxLength: 140 }
+        idempotency_key: { type: string, minLength: 16, maxLength: 64 }
+        description: { type: string, maxLength: 500 }
+    Payment:
+      type: object
+      required: [id, amount, currency, status, source_account_id, destination_account_id, created_at]
+      properties:
+        id: { type: string }
+        amount: { type: integer }
+        currency: { $ref: "#/components/schemas/Currency" }
+        status: { type: string, enum: [pending, settled, failed, reversed] }
+        source_account_id: { type: string }
+        destination_account_id: { type: string }
+        reference: { type: [string, "null"] }
+        settled_at: { type: [string, "null"], format: date-time }
+        created_at: { type: string, format: date-time }
+    LedgerEntry:
+      type: object
+      required: [id, account_id, direction, amount, payment_id, posted_at]
+      properties:
+        id: { type: string }
+        account_id: { type: string }
+        direction: { type: string, enum: [debit, credit] }
+        amount: { type: integer }
+        payment_id: { type: string }
+        posted_at: { type: string, format: date-time }

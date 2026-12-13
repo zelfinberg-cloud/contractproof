@@ -1,0 +1,36 @@
+{
+  "schema_id": "cap.receipt.v1",
+  "protocol_version": "1.0.0",
+  "receipt_id": "b8d1f4a7-9c2e-4f5b-8d0a-0e3c6f9b2d57",
+  "provider_manifest_sha256": "1c90e75439d37182225480e3b7a26196e34b250d184c79b527939360f23b5b59",
+  "diff_sha256": "432db495a3a7879deffd1a83bd9552fdf99eab4c98fa7e0b4664bccfc1b6c828",
+  "consumer_org_identity": {
+    "org_id": "1f3a4b5c-6d7e-4f80-9192-a3b4c5d6e7f4",
+    "display_name": "Initech Billing",
+    "identity_uri": "https://initech-billing.example"
+  },
+  "attestation_mode": "verified_replay",
+  "consumer_test_summary": {
+    "result": "accepted",
+    "total_tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "test_bundle_sha256": "3524a08de2c5f13de5161721423eb4fec9d6cd53cc199974c80d2f02d616c040",
+    "runner": {
+      "name": "contractproof-cap",
+      "version": "1.0.0",
+      "runtime_digest": "5d50e3262c0dfd7b7a5d9668c143181e12d2d5e1c7321e5f3d0df53557cdea9d"
+    },
+    "execution_started_at": "2026-12-11T11:20:00.000Z",
+    "execution_finished_at": "2026-12-11T11:20:00.000Z"
+  },
+  "signer_key_id": "initech-cap-2026-001",
+  "issued_at": "2026-12-11T11:20:00.000Z",
+  "expires_at": "2027-12-11T11:20:00.000Z",
+  "signature": {
+    "algorithm": "Ed25519",
+    "encoding": "base64url",
+    "value": "w7TQpwIlOnswtl46RXugv9LtGLwSqFDoIyqEbqAqpDfsRys21-ily3V5JWzDPM4ipQv5Z4LDUccGZZ4rrERTDA"
+  }
+}

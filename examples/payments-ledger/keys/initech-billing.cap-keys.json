@@ -1,0 +1,16 @@
+{
+  "schema_id": "cap.keys.v1",
+  "org_id": "1f3a4b5c-6d7e-4f80-9192-a3b4c5d6e7f4",
+  "display_name": "Initech Billing",
+  "identity_uri": "https://initech-billing.example",
+  "keys": [
+    {
+      "key_id": "initech-cap-2026-001",
+      "algorithm": "Ed25519",
+      "public_key": "W9aJC_YIhjYqdO7s49pRMrH1gOLbFhs83GKmoxIb7XE",
+      "status": "active",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "valid_until": null
+    }
+  ]
+}

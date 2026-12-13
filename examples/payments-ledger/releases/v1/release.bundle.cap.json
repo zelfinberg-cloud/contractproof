@@ -1,0 +1,603 @@
+{
+  "schema_id": "cap.bundle.v1",
+  "manifest": {
+    "schema_id": "cap.release.v1",
+    "protocol_version": "1.0.0",
+    "release_id": "a1c4e7f0-2b5d-4e8a-9c1f-3d6b9e2a5c80",
+    "provider_org_identity": {
+      "org_id": "7d0c5e9a-1f3b-4c2a-9e51-0a6b2c4d8e10",
+      "display_name": "Ledgerly Inc.",
+      "identity_uri": "https://ledgerly.example"
+    },
+    "api_identity": {
+      "api_id": "3f9a2b71-8c4d-4e5f-a6b7-c8d9e0f1a2b3",
+      "name": "Payments Ledger API",
+      "base_url": "https://api.payments-ledger.example/v1",
+      "description": "Move money between ledger accounts and read immutable ledger entries."
+    },
+    "release": {
+      "version": "1.0.0",
+      "environment": "production",
+      "previous_release_id": null,
+      "source_commit": "9f1c2ab"
+    },
+    "openapi": {
+      "spec_version": "3.1.0",
+      "document_sha256": "0aa1072d697e6debbf1af476a7520854989f7c34ed87cccb0b5c1f6d7a6fb589",
+      "canonicalization": "RFC8785",
+      "format": "yaml"
+    },
+    "artifacts": [
+      {
+        "name": "openapi.canonical.json",
+        "media_type": "application/json",
+        "sha256": "0aa1072d697e6debbf1af476a7520854989f7c34ed87cccb0b5c1f6d7a6fb589"
+      },
+      {
+        "name": "openapi.source.yaml",
+        "media_type": "application/yaml",
+        "sha256": "08e1ba857c41af1eaee1e3764b6050040602b4e8363daadc73905a63cf63af79"
+      }
+    ],
+    "created_at": "2026-11-02T09:00:00.000Z",
+    "signer_key_id": "ledgerly-cap-2026-001",
+    "signature": {
+      "algorithm": "Ed25519",
+      "encoding": "base64url",
+      "value": "jA8LYsElBi1golmAAS3eerLr2EbheNzRhNv4rtjG6ORUcpNW19hRgQY1f-KQlGgc-VtQEgo2F5Dvw2TXH4aUAQ"
+    }
+  },
+  "diff": {
+    "schema_id": "cap.diff.v1",
+    "protocol_version": "1.0.0",
+    "diff_id": "b2d5f8a1-3c6e-4f9b-8d2a-4e7c0f3b6d91",
+    "provider_manifest_sha256": "6cad3c47cf5b4de2d90cefe22104cf11149a9809a5567e0f7ee2c76ad41db3a1",
+    "previous_manifest_sha256": null,
+    "old_spec_sha256": null,
+    "new_spec_sha256": "0aa1072d697e6debbf1af476a7520854989f7c34ed87cccb0b5c1f6d7a6fb589",
+    "classification": "indeterminate",
+    "summary": {
+      "total_changes": 1,
+      "breaking_changes": 0,
+      "non_breaking_changes": 0,
+      "indeterminate_changes": 1
+    },
+    "changes": [
+      {
+        "change_id": "610619f3-a07b-84a1-8522-c71f14479265",
+        "category": "operation",
+        "severity": "indeterminate",
+        "path": "#",
+        "description": "First release without a baseline: compatibility cannot be established.",
+        "rule_id": "BASELINE_MISSING"
+      }
+    ],
+    "engine": {
+      "name": "contractproof-diff",
+      "version": "1.0.0",
+      "ruleset_version": "cap-rules-2026.12.1"
+    },
+    "created_at": "2026-11-02T09:00:00.000Z",
+    "signer_key_id": "ledgerly-cap-2026-001",
+    "signature": {
+      "algorithm": "Ed25519",
+      "encoding": "base64url",
+      "value": "9SdrIymJoOt-a1S8okIGsuYV7kqu7QwlFcCFBGcJSDVXt9qTvD_ooQaSUgTxjCgxR5lyp_JvzdXwby2mX7nSBw"
+    }
+  },
+  "openapi_canonical": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "Payments Ledger API",
+      "version": "1.0.0",
+      "description": "Move money between ledger accounts and read immutable ledger entries."
+    },
+    "servers": [
+      {
+        "url": "https://api.payments-ledger.example/v1"
+      }
+    ],
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "apiKeyAuth": []
+      }
+    ],
+    "paths": {
+      "/accounts": {
+        "get": {
+          "operationId": "listAccounts",
+          "summary": "List ledger accounts",
+          "parameters": [
+            {
+              "name": "limit",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              }
+            },
+            {
+              "name": "cursor",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "A page of accounts",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "required": [
+                      "data",
+                      "next_cursor"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/Account"
+                        }
+                      },
+                      "next_cursor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/accounts/{accountId}": {
+        "get": {
+          "operationId": "getAccount",
+          "summary": "Retrieve an account",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/AccountId"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The account",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found"
+            }
+          }
+        }
+      },
+      "/payments": {
+        "post": {
+          "operationId": "createPayment",
+          "summary": "Create a payment",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentCreate"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Payment created",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Payment"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation error"
+            }
+          }
+        }
+      },
+      "/payments/{paymentId}": {
+        "get": {
+          "operationId": "getPayment",
+          "summary": "Retrieve a payment",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/PaymentId"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "The payment",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Payment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/payments/{paymentId}/refunds": {
+        "post": {
+          "operationId": "refundPayment",
+          "summary": "Refund a settled payment",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/PaymentId"
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "amount"
+                  ],
+                  "properties": {
+                    "amount": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "reason": {
+                      "type": "string",
+                      "maxLength": 280
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Refund created",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "payment_id",
+                      "amount",
+                      "status"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "payment_id": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": "integer"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "pending",
+                          "succeeded",
+                          "failed"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/payments/{paymentId}/hold": {
+        "delete": {
+          "operationId": "releasePaymentHold",
+          "summary": "Release a manual hold on a payment",
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/PaymentId"
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Hold released"
+            }
+          }
+        }
+      },
+      "/ledger/entries": {
+        "get": {
+          "operationId": "listLedgerEntries",
+          "summary": "List immutable ledger entries",
+          "parameters": [
+            {
+              "name": "account_id",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Ledger entries",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "required": [
+                      "data"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/LedgerEntry"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "bearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        },
+        "apiKeyAuth": {
+          "type": "apiKey",
+          "in": "header",
+          "name": "X-API-Key"
+        }
+      },
+      "parameters": {
+        "AccountId": {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        "PaymentId": {
+          "name": "paymentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      },
+      "schemas": {
+        "Money": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "description": "Minor units"
+            },
+            "currency": {
+              "$ref": "#/components/schemas/Currency"
+            }
+          }
+        },
+        "Currency": {
+          "type": "string",
+          "enum": [
+            "USD",
+            "EUR",
+            "GBP",
+            "AUD"
+          ]
+        },
+        "Account": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "balance",
+            "status",
+            "created_at"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "balance": {
+              "$ref": "#/components/schemas/Money"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "active",
+                "frozen",
+                "closed"
+              ]
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "PaymentCreate": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency",
+            "source_account_id",
+            "destination_account_id"
+          ],
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "currency": {
+              "$ref": "#/components/schemas/Currency"
+            },
+            "source_account_id": {
+              "type": "string"
+            },
+            "destination_account_id": {
+              "type": "string"
+            },
+            "reference": {
+              "type": "string",
+              "maxLength": 140
+            }
+          }
+        },
+        "Payment": {
+          "type": "object",
+          "required": [
+            "id",
+            "amount",
+            "currency",
+            "status",
+            "source_account_id",
+            "destination_account_id",
+            "fee_amount",
+            "created_at"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer"
+            },
+            "currency": {
+              "$ref": "#/components/schemas/Currency"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "settled",
+                "failed"
+              ]
+            },
+            "source_account_id": {
+              "type": "string"
+            },
+            "destination_account_id": {
+              "type": "string"
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fee_amount": {
+              "type": "integer"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "LedgerEntry": {
+          "type": "object",
+          "required": [
+            "id",
+            "account_id",
+            "direction",
+            "amount",
+            "payment_id",
+            "posted_at"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "account_id": {
+              "type": "string"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "debit",
+                "credit"
+              ]
+            },
+            "amount": {
+              "type": "integer"
+            },
+            "payment_id": {
+              "type": "string"
+            },
+            "posted_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  },
+  "provider_keys": {
+    "schema_id": "cap.keys.v1",
+    "org_id": "7d0c5e9a-1f3b-4c2a-9e51-0a6b2c4d8e10",
+    "display_name": "Ledgerly Inc.",
+    "identity_uri": "https://ledgerly.example",
+    "keys": [
+      {
+        "key_id": "ledgerly-cap-2026-001",
+        "algorithm": "Ed25519",
+        "public_key": "II32TYykv1shvin6yVDorQpuyGWXkMrvEZgEAlf0h3k",
+        "status": "active",
+        "valid_from": "2026-11-02T09:00:00.000Z",
+        "valid_until": null
+      }
+    ]
+  }
+}

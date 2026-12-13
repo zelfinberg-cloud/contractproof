@@ -1,0 +1,49 @@
+{
+  "name": "@contractproof/cap",
+  "version": "0.1.0",
+  "description": "ContractProof CAP-1 CLI: offline OpenAPI compatibility diffs, signed release manifests, consumer acceptance receipts and verification.",
+  "license": "Apache-2.0",
+  "author": "Zelfinberg Studios",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zelfinberg-cloud/contractproof.git",
+    "directory": "packages/cap-cli"
+  },
+  "homepage": "https://github.com/zelfinberg-cloud/contractproof/tree/main/packages/cap-cli#readme",
+  "bugs": {
+    "url": "https://github.com/zelfinberg-cloud/contractproof/issues"
+  },
+  "keywords": [
+    "openapi",
+    "api",
+    "contract-testing",
+    "ed25519",
+    "signature",
+    "breaking-changes",
+    "compatibility",
+    "cap-1",
+    "receipts",
+    "rfc8785"
+  ],
+  "type": "module",
+  "bin": {
+    "cap": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/chmod.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@contractproof/cap-spec": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

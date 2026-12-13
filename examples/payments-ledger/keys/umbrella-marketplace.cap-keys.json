@@ -1,0 +1,16 @@
+{
+  "schema_id": "cap.keys.v1",
+  "org_id": "4a5b6c7d-8e9f-4a01-b2c3-d4e5f6a7b8c5",
+  "display_name": "Umbrella Marketplace",
+  "identity_uri": "https://umbrella-marketplace.example",
+  "keys": [
+    {
+      "key_id": "umbrella-cap-2026-001",
+      "algorithm": "Ed25519",
+      "public_key": "cbXedsF0PXUJDiAKNNMNFbKCyKCw8xk3OA_j5W9ymXw",
+      "status": "active",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "valid_until": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+apps/web/.data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+*.key
+!examples/payments-ledger/keys/*.demo.key
+.DS_Store
+
+# artifacts: commit only README screenshots
+artifacts/*
+!artifacts/landing.png
+!artifacts/dashboard.png
+!artifacts/portal.png
